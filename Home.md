@@ -1,0 +1,1 @@
+Welcome to the Safex Wiki which contains information for people that want to get familiar with the project, for developers that want to contribute or for merchants that want to use wallet API for their website or application.
