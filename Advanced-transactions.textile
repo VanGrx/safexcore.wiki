@@ -1,0 +1,47 @@
+Beside regular transactions that are common in almost every blockchain (sending and receiving funds), Safex also introduced advanced transactions for marketplace usage:
+
+* Account Creation
+* Account Edit
+* Offer Creation
+* Offer Edit
+* Price Peg Creation
+* Price Peg Edit
+* Token Stake
+* Token Unstake
+* Safex Purchase
+* Safex Feedback
+
+h1. Account creation
+
+Safex Account is needed if the user wants to sell an item or create a blockchain-wide price oracle. 
+
+Safex account creation command contains 3 fields:
+* Username
+* Public key
+* Data
+
+Safex Account is generated with the usage of Safex wallet. Wallet generates a pair of secret/public keys just like for a regular address. This additional pair of keys (beside spend and view keys) allow the user to restore and manipulate his account from any wallet and address as long as it has his Safex account secret key.
+When user creates a Safex account creation tx, he needs to lock SFT (1000 SFT on Mainnet [file cryptonote_config.h line: 199]) for some period of blocks (22000 blocks on Mainnet [file cryptonote_config.h line: 203]) Locking SFT is preventing overpopulation of the accounts on the chain. After the given period, SFT will be unlocked and available for sending/locking again/staking. To prevent denial from node when adding locked output to mixin for other users, Safex daemon is marking outputs that are used for Safex account creation when the lock period is not over as locked [file blockchain.cpp function: get_outs].
+
+
+|\2={background-color:green}. Tx inputs |\2={background-color:blue}. Tx outputs |
+| txin_to_script create_account | SFT to lock and Safex account information | txout_to_script out_safex_account | Safex account creation output |
+| txin_token_to_key | Additional SFT to lock | txout_to_key | Change for SFX |
+| ... | ... | txout_token_to_key | Locked SFT |
+| txin_to_key | SFX for transfer fee | txout_token_to_key | Change for SFT |
+
+The Safex related checks  (file command.cpp / function create_account::validate)for this transaction are:
+* Token amount in the command input cannot be 0
+* Username can have only lowercase letters, digits, dash(-) and underscore(_)
+* Username must be unique (does not exist in the DB)
+* Public key must be valid
+* Username can be up to 32 characters long
+* Account data can be up to 2048 characters long
+The Safex transaction related check (file blockchain.cpp / function check_safex_tx_command) for this transaction are:
+* Safex account fields in the output must match the ones from the input
+* Check if token output with exact token amount is in the outputs (with this, we can mark it as locked amount and can deny it if user tries to use it)
+
+After this transaction: 
+* Safex account token fee is locked
+* Safex account is stored in the LMDB
+* For safety purposes, on the wallet side, Safex Account can be used after 10 blocks are passed
