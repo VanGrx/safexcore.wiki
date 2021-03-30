@@ -2472,10 +2472,6 @@ Setting the categories to "" prevent any logs to be outputed.</li>
   <li><em>get_info</em></li>
 </ul>
 
-
-
-
-//TODO: Add Safex
 <hr />
 <h3 id="get_staked_tokens"><strong>/get_staked_tokens</strong></h3>
 
