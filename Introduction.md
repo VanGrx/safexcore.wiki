@@ -12,16 +12,21 @@ Safex has forked Monero codebase in April 2018. (between Monero releases v0.12.0
 
 # Currency
 
-Safex project contains two currencies inside the blockchain: **Safex Cash** and **Safex Token**. 
+Safex project contains two currencies inside the blockchain: **Safex Cash** and **Safex Token**. Both currencies can be stored in the same wallet on the same Safex address.
 
 ## Safex Cash (SFX)
 * Proof-of-work mined
+* Total supply of 1 billion over 20 years using special curve. 3 per block after 1 billion
 * Used for paying transaction fees to miners
 * Used for purchases of products
+* Can be split up to 10 decimals
+
 ## Safex Token (SFT)
 * Cannot be mined, total supply is fixed
-* Used for creating accounts and collecting revenue (will be explained later)
 * 1.885.974.016 of tokens circulating in total
+* Used for creating accounts and collecting revenue
+* Cannot be split to decimals
+
 
 # Mining
 * _Block time_: two minutes 
