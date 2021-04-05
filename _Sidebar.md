@@ -1,23 +1,18 @@
-[Home](https://github.com/VanGrx/safexcore/wiki/)
+- [Home](https://github.com/VanGrx/safexcore/wiki/)
+- [Introduction](https://github.com/VanGrx/safexcore/wiki/Introduction)
 
-[Introduction](https://github.com/VanGrx/safexcore/wiki/Introduction)
+**RPC documentation**
 
-RPC documentation:
+- [Daemon RPC](https://github.com/VanGrx/safexcore/wiki/Daemon-RPC)
+- [Wallet RPC](https://github.com/VanGrx/safexcore/wiki/Wallet-RPC)
 
-[Daemon RPC](https://github.com/VanGrx/safexcore/wiki/Daemon-RPC)
+**Advanced functionalities**
 
-[Wallet RPC](https://github.com/VanGrx/safexcore/wiki/Wallet-RPC)
+- [Safex Account](https://github.com/VanGrx/safexcore/wiki/Safex-Account)
+- [Advanced Transactions](https://github.com/VanGrx/safexcore/wiki/Advanced-transactions)
 
-Advanced functionalities:
+**Blockchain logic and database**
 
-[Safex Account](https://github.com/VanGrx/safexcore/wiki/Safex-Account)
-
-[Advanced Transactions](https://github.com/VanGrx/safexcore/wiki/Advanced-transactions)
-
-Blockchain logic and database:
-
-[Logic](TBD)
-
-[TX pool](https://github.com/VanGrx/safexcore/wiki/Tx-pool)
-
-[Database](https://github.com/VanGrx/safexcore/wiki/Database)
+- [Logic](TBD)
+- [TX pool](https://github.com/VanGrx/safexcore/wiki/Tx-pool)
+- [Database](https://github.com/VanGrx/safexcore/wiki/Database)
