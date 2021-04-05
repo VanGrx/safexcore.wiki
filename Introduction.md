@@ -33,6 +33,7 @@ Safex project contains two currencies inside the blockchain: **Safex Cash** and 
 * _Difficulty retarget_: every block (based on the last 60 blocks (2h))
 * _Block reward_: according to Safex Bluepaper (link)
 * _Block size_: dynamic, double max size is the double value of the median for the last 100 blocks
+* _Algorithm_: RandomSFX, fork of RandomX algorithm 
 
 # Networks
 Safex offers three separate networks and blockchains: **mainnet**, **stagenet** and **testnet**. Every blockchain has its own genesis block and is entirely separate from others. Also, corresponding p2p networks are separate. Mainnet is the production network, the only blockchain where SFT and SFX units have value. 
