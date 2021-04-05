@@ -16,3 +16,7 @@
 - [Logic](TBD)
 - [TX pool](https://github.com/VanGrx/safexcore/wiki/Tx-pool)
 - [Database](https://github.com/VanGrx/safexcore/wiki/Database)
+
+**Manuals**
+
+- [Exchanges](https://github.com/VanGrx/safexcore/wiki/Exchanges)
