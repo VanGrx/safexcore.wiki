@@ -1,17 +1,17 @@
 Beside regular transactions that are common in almost every blockchain (sending and receiving funds), Safex also introduced advanced transactions for marketplace usage:
 
-* Account Creation
-* Account Edit
-* Offer Creation
-* Offer Edit
-* Price Peg Creation
-* Price Peg Edit
-* Token Stake
-* Token Unstake
-* Safex Purchase
-* Safex Feedback
+* <a href="#acc_creation"> Account creation </a>
+* <a href="#acc_edit"> Account Edit </a>
+* <a href="#off_creation"> Offer Creation </a>
+* <a href="#off_edit"> Offer Edit </a>
+* <a href="#price_creation"> Price Peg Creation </a>
+* <a href="#price_edit"> Price Peg Edit </a>
+* <a href="#token_stake"> Token Stake </a>
+* <a href="#token_unstake"> Token Unstake </a>
+* <a href="#sfx_purchase"> Safex Purchase </a>
+* <a href="#sfx_feedback"> Safex Feedback </a>
 
-h1. Account creation
+<h2 id="acc_creation">Account creation </h2>
 
 Safex Account is needed if the user wants to sell an item or create a blockchain-wide price oracle. 
 
@@ -46,8 +46,7 @@ After this transaction:
 * Safex account is stored in the LMDB
 * For safety purposes, on the wallet side, Safex Account can be used after 10 blocks are passed
 
-
-h1. Account edit
+<h2 id="acc_edit">Account Edit </h2>
 
 If the user wants to change his Safex Account data (e.g. if he stored a link to his website and he moved to some other webpage) Safex Account data can be edited with edit account transactions.
 
@@ -69,8 +68,7 @@ The Safex transaction related check (file blockchain.cpp / function check_safex_
 After this transaction: 
 * New Safex account data is stored in the LMDB for given username
 
-
-h1. Offer creation
+<h2 id="off_creation">Offer Creation </h2>
 
 Safex Offer is an item that the user wants to list on the blockchain. Safex Offer contains:
 * Username
@@ -123,8 +121,7 @@ After this transaction:
 * Safex offer is stored in the LMDB
 * For safety purposes, on the wallet side, Safex Offer can be listed and purchased after 10 blocks are passed
 
-
-h1. Offer edit
+<h2 id="off_edit">Offer Edit </h2>
 
 After some time, if the user wants to change his Safex Offer data(for example, if he got more products in stock and wants to update quantity) Safex Offer data can be edited with edit offer transactions.
 
@@ -148,7 +145,7 @@ The Safex transaction related check (file blockchain.cpp / function check_safex_
 After this transaction: 
 * Safex offer is edited in the LMDB
 
-h1. Price oracle creation
+<h2 id="price_creation">Price Peg Creation </h2>
 
 Safex price peg is an entity that provides a rate for the seller who wants to calculate the price in some other currency(USD, BTC, ...). Safex price peg contains:
 * Username
@@ -183,7 +180,7 @@ The Safex transaction related check (file blockchain.cpp / function check_safex_
 After this transaction: 
 * Safex price peg is stored in the LMDB
 
-h1. Price oracle update
+<h2 id="price_edit">Price Peg Edit </h2>
 
 As Safex price peg show rate between a currency and SFX, it is not constant, so update of the rate is also enabled with a special tx. 
 
@@ -201,7 +198,7 @@ The Safex transaction related check (file blockchain.cpp / function check_safex_
 After this transaction: 
 * Safex price peg is edited in the LMDB
 
-h1. Token stake
+<h2 id="token_stake">Token Stake </h2>
 
 As we said earlier, Safex is using proof-of-work mining for generating new SFX which is earned by miners. Safex token staking system is another way to earn SFX that doesn’t issue new cash. Users can stake tokens (locking them for some period of time. While the tokens are staked, they cannot be used for account creation or used in transfers.) anytime, they can unstake (unlock and use) their tokens and if a sufficient interval of blocks have passed, and if purchases on the marketplace were made then they will also collect SFX revenue share. The amount of revenue share is calculated like this:
 * Each purchase that is done on the blockchain takes a 5% fee from the price of the product
@@ -224,8 +221,7 @@ After this transaction:
 * Tokens are staked on the network
 * LMDB is updated with new staked token sum
 
-
-h1. Token unstake
+<h2 id="token_unstake">Token Unstake </h2>
 
 After staking tokens, every purchase is storing 5% fee and after some block intervals, the user can collect dividends and take his tokens back. 
 When staked, tokens are not collecting dividends during the starting interval when they are staked and during the ending interval when they are unstaked. 
@@ -250,7 +246,7 @@ After this transaction:
 * User collected dividends
 * LMDB is updated with new staked token sum
 
-h1. Safex purchase
+<h2 id="sfx_purchase">Safex Purchase </h2>
 
 Safex purchase is a special transaction that is sending funds to the seller of the product, giving 5% fee to the network, and receiving a feedback token (which can be used to give a rating and a comment for the seller).
 
@@ -290,8 +286,7 @@ After this transaction:
 * LMDB is updated with new quantity of the item
 * LMDB is updated with new amount of network fee collected
 
-
-h1. Safex feedback
+<h2 id="sfx_feedback">Safex Feedback </h2>
 
 To prevent malicious sellers on the network, Safex is providing a rating system where each purchase is giving the buyer a feedback token that he can use to give a score and a comment for the seller.
 
