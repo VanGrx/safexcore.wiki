@@ -1,4 +1,4 @@
-Safex blockchain uses LMDB for storing data. Tables are structured as basic key - value fields. There are 25 tables used in Safex blockchain. 15 out of that 25 are the same tables used in Monero. Other 10 tables are:
+Safex blockchain uses LMDB for storing data. LMDB is abbrevation for Lighting Memory-Mapped Database. Its software library that provides high-performance embedded transactional database in form of key-value store. There are 25 tables used in Safex blockchain. 15 out of that 25 are the same tables used in Monero and a table for token amounts. Other 10 tables are:
 
 Table name | Key | Key type | Value | Value type 
  ------|------|------|------|------|
