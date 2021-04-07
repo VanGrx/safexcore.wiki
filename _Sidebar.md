@@ -13,7 +13,7 @@
 
 **Blockchain logic and database**
 
-- [Logic](TBD)
+- [Logic](https://github.com/VanGrx/safexcore/wiki/Logic)
 - [TX pool](https://github.com/VanGrx/safexcore/wiki/Tx-pool)
 - [Database](https://github.com/VanGrx/safexcore/wiki/Database)
 
