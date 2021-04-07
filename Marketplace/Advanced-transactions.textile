@@ -182,7 +182,7 @@ After this transaction:
 
 <h2 id="price_edit">Price Peg Edit </h2>
 
-As Safex price peg show rate between a currency and SFX, it is not constant, so update of the rate is also enabled with a special tx. 
+As Safex price peg show rate between a currency and SFX, it is not constant, so update of the rate is also enabled with a special tx that changes the price rate immediately. 
 
 |\2={background-color:green}. Tx inputs |\2={background-color:blue}. Tx outputs |
 | txin_to_script update_price_peg |Reference to Safex Price peg and new Safex price peg rate | txout_to_script out_safex_price_peg_update | Safex price peg update output |
@@ -200,7 +200,7 @@ After this transaction:
 
 <h2 id="token_stake">Token Stake </h2>
 
-As we said earlier, Safex is using proof-of-work mining for generating new SFX which is earned by miners. Safex token staking system is another way to earn SFX that doesn’t issue new cash. Users can stake tokens (locking them for some period of time. While the tokens are staked, they cannot be used for account creation or used in transfers.) anytime, they can unstake (unlock and use) their tokens and if a sufficient interval of blocks have passed, and if purchases on the marketplace were made then they will also collect SFX revenue share. The amount of revenue share is calculated like this:
+As we said earlier, Safex is using proof-of-work mining for generating new SFX which is earned by miners. Safex token staking system is another way to earn SFX that doesn’t issue new cash. Users can stake tokens (locking them for some period of time. While the tokens are staked, they cannot be used for account creation or used in transfers.) anytime. They can unstake (unlock and use) their tokens if a sufficient interval of blocks have passed (8.000 blocks on Mainnet). If purchases on the marketplace were made, then they will also collect SFX revenue share. The amount of revenue share is calculated like this:
 * Each purchase that is done on the blockchain takes a 5% fee from the price of the product
 * For every interval of blocks, a percentage of tokens staked for the user is calculated and that percentage of collected fees is added to the total sum of SFX that will be given to the user who is unstaking tokens
 
@@ -225,7 +225,7 @@ After this transaction:
 
 After staking tokens, every purchase is storing 5% fee and after some block intervals, the user can collect dividends and take his tokens back. 
 When staked, tokens are not collecting dividends during the starting interval when they are staked and during the ending interval when they are unstaked. 
-Default interval period for Mainnet is 1000 blocks. Interval starts from block height 1 (intervals are 1-1000, 1001-2001). 
+Default interval period for Mainnet is 1000 blocks. Interval starts from block height 1 (intervals are 1-1000, 1001-2000). 
 Minimum intervals for tokens to be staked on Mainnet is 8 (8.000 blocks)
 
 |\2={background-color:green}. Tx inputs |\2={background-color:blue}. Tx outputs |
