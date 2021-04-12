@@ -531,7 +531,7 @@ Other RPC methods:
 
 <p><strong>Look up by height:</strong></p>
 
-<p>In the following example, block 912345 is looked up by its height. Note that block 912345 does not have any non-coinbase transactions. (See the next example for a block with extra transactions):</p>
+<p>In the following example, block 213213 is looked up by its height. Note that block 213213 does not have any non-coinbase transactions. (See the next example for a block with extra transactions):</p>
 
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>$ curl http://127.0.0.1:17402/json_rpc -d '{"jsonrpc":"2.0","id":"0","method":"get_block","params":{"height":213213}}' -H 'Content-Type: application/json'
 
