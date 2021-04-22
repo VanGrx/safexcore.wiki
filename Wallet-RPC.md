@@ -31,8 +31,6 @@ Note: Safex blockchain has two currency allowed within. Safex Cash (Safex) and S
 
 NOTE2: Safex Tokens are not divisible but value is still expressed in atomic  units.
 
-This document is updated on 21st December 2018.
-
 Index of JSON RPC Methods:
 * <a href="#refresh"> refresh </a>
 * <a href="#get_balance"> get_balance </a>
