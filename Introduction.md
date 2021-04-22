@@ -29,7 +29,7 @@ Safex project contains two currencies inside the blockchain: **Safex Cash** and 
 
 
 # Mining
-* _Block time_: two minutes 
+* _Block time_: approximately two minutes 
 * _Difficulty retarget_: every block (based on the last 60 blocks (2h))
 * _Block reward_: according to Safex Bluepaper (link)
 * _Block size_: dynamic, double max size is the double value of the median for the last 100 blocks
