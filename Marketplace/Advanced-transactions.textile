@@ -1,4 +1,4 @@
-Beside regular transactions that are common in almost every blockchain (sending and receiving funds), Safex also introduced advanced transactions for marketplace usage:
+In addition to regular transactions that are common in almost every blockchain (sending and receiving funds), Safex also introduced advanced transactions for marketplace usage:
 
 * <a href="#acc_creation"> Account creation </a>
 * <a href="#acc_edit"> Account Edit </a>
@@ -20,8 +20,9 @@ Safex account creation command contains 3 fields:
 * Public key
 * Data
 
-Safex Account is generated with the usage of Safex wallet. Wallet generates a pair of secret/public keys just like for a regular address. This additional pair of keys (beside spend and view keys) allow the user to restore and manipulate his account from any wallet and address as long as it has his Safex account secret key.
-When user creates a Safex account creation tx, he needs to lock SFT (1000 SFT on Mainnet [file cryptonote_config.h line: 199]) for some period of blocks (22000 blocks on Mainnet [file cryptonote_config.h line: 203]) Locking SFT is preventing overpopulation of the accounts on the chain. After the given period, SFT will be unlocked and available for sending/locking again/staking. To prevent denial from node when adding locked output to mixin for other users, Safex daemon is marking outputs that are used for Safex account creation when the lock period is not over as locked [file blockchain.cpp function: get_outs].
+Safex Account is generated with the usage of Safex wallet. The wallet generates a pair of secret/public keys just like for a regular address. This additional pair of keys (beside spend and view keys) allow the user to restore and manipulate his account from any wallet and address as long as it has his Safex account secret key.
+
+When the user creates a Safex account creation tx, he needs to lock SFT (1000 SFT on Mainnet [file cryptonote_config.h line: 199]) for some period of blocks (22000 blocks on Mainnet [file cryptonote_config.h line: 203]) Locking SFT prevents overpopulation of the accounts on the chain. After the given period, SFT will be unlocked and available for sending/locking again/staking. To prevent denial from node when adding locked output to mixin for other users, Safex daemon is marking outputs that are used for Safex account creation when the lock period is not over as locked [file blockchain.cpp function: get_outs].
 
 
 |\2={background-color:green}. Tx inputs |\2={background-color:blue}. Tx outputs |
