@@ -1,4 +1,3 @@
-# Safex Daemon RPC Documentation
 
 This is a list of the safex daemon(safexd) RPC calls, their inputs and outputs, and examples of each. There are 3 types of RPC calls used: JSON, Protobuf and custom interface.
 
