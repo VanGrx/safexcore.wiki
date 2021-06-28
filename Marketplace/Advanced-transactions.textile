@@ -1,6 +1,6 @@
 In addition to regular transactions that are common in almost every blockchain (sending and receiving funds), Safex also introduced advanced transactions for marketplace usage:
 
-* <a href="#acc_creation"> Account creation </a>
+* <a href="#acc_creation"> Account Creation </a>
 * <a href="#acc_edit"> Account Edit </a>
 * <a href="#off_creation"> Offer Creation </a>
 * <a href="#off_edit"> Offer Edit </a>
@@ -11,7 +11,7 @@ In addition to regular transactions that are common in almost every blockchain (
 * <a href="#sfx_purchase"> Safex Purchase </a>
 * <a href="#sfx_feedback"> Safex Feedback </a>
 
-<h2 id="acc_creation">Account creation </h2>
+<h2 id="acc_creation">Account Creation </h2>
 
 Safex Account is needed if the user wants to sell an item or create a blockchain-wide price oracle. 
 
@@ -33,14 +33,14 @@ When the user creates a Safex account creation tx, he needs to lock SFT (1000 SF
 
 The Safex related checks  (file command.cpp / function create_account::validate)for this transaction are:
 * Token amount in the command input cannot be 0
-* Username can have only lowercase letters, digits, dash(-) and underscore(_)
+* Username can have only lowercase letters, digits, dash(-), and underscore(_)
 * Username must be unique (does not exist in the DB)
 * Public key must be valid
 * Username can be up to 32 characters long
 * Account data can be up to 2048 characters long
 The Safex transaction related check (file blockchain.cpp / function check_safex_tx_command) for this transaction are:
 * Safex account fields in the output must match the ones from the input
-* Check if token output with exact token amount is in the outputs (with this, we can mark it as locked amount and can deny it if user tries to use it)
+* Check if token output with exact token amount is in the outputs (with this, we can mark it as the locked amount and can deny it if a user tries to use it)
 
 After this transaction: 
 * Safex account token fee is locked
@@ -61,13 +61,13 @@ Safex account edit command contains 2 fields:
 
 The Safex related checks  (file command.cpp / function edit_account::validate)for this transaction are:
 * Username must be inside the DB
-* Referenced output must be create_account output with same username as in command
+* Referenced output must be create_account output with the same username as in command
 * Account data can be up to 2048 characters long
 
-The Safex transaction related check (file blockchain.cpp / function check_safex_tx_command) for this transaction are:
+The Safex transaction-related check (file blockchain.cpp / function check_safex_tx_command) for this transaction are:
 * Safex account fields in the output must match the ones from the input
 After this transaction: 
-* New Safex account data is stored in the LMDB for given username
+* New Safex account data is stored in the LMDB for a given username
 
 <h2 id="off_creation">Offer Creation </h2>
 
@@ -83,12 +83,12 @@ Safex Offer is an item that the user wants to list on the blockchain. Safex Offe
  - In SFX if there is no price peg specified
  - In price peg currency if specified
 * Minimum Safex price
- - For security to stop malicious price pegs and to intervene in case of a big rate drop, minimum SFX price is also required 
+ - For security to stop malicious price pegs and to intervene in case of a big rate drop, a minimum SFX price is also required 
 * Quantity
  - Amount of the items in stock for sale over the network
  - Offer is automatically set to inactive if quantity reaches 0
 * Active
- - If item listed can be bought or not
+ - If the item listed can be bought or not
  - Can be set at any time by the seller if he wants to delist an item
 * Price peg ID (optional)
  - Set by user if they want to attach their price to some price peg in the blockchain
@@ -154,11 +154,11 @@ Safex price peg is an entity that provides a rate for the seller who wants to ca
 * Title
  - Title of the Safex price peg
 * Price peg ID
- - Unique ID created by the wallet on the time of creation
+ - Unique ID created by the wallet at the time of the creation
 * Rate
  - Rate of the currency to SFX
 * Currency
- - The currency from which price peg wil be used for conversion
+ - The currency from which price peg will be used for conversion
 * Description
  - Price peg data that is limited to 2KB, it is recommended to here store links to show more info about the price peg(from where it catches the rate, ...)
 
@@ -201,7 +201,7 @@ After this transaction:
 
 <h2 id="token_stake">Token Stake </h2>
 
-As we said earlier, Safex is using proof-of-work mining for generating new SFX which is earned by miners. Safex token staking system is another way to earn SFX that doesn’t issue new cash. Users can stake tokens (locking them for some period of time. While the tokens are staked, they cannot be used for account creation or used in transfers.) anytime. They can unstake (unlock and use) their tokens if a sufficient interval of blocks have passed (8.000 blocks on Mainnet). If purchases on the marketplace were made, then they will also collect SFX revenue share. The amount of revenue share is calculated like this:
+As we said earlier, Safex is using proof-of-work mining for generating new SFX which is earned by miners. Safex token staking system is another way to earn SFX that doesn’t issue new cash. Users can stake tokens (locking them for some period of time. While the tokens are staked, they cannot be used for account creation or used in transfers.) anytime. They can unstake (unlock and use) their tokens if a sufficient interval of blocks has passed (8.000 blocks on Mainnet). If purchases on the marketplace were made, then they will also collect SFX revenue share. The amount of revenue share is calculated like this:
 * Each purchase that is done on the blockchain takes a 5% fee from the price of the product
 * For every interval of blocks, a percentage of tokens staked for the user is calculated and that percentage of collected fees is added to the total sum of SFX that will be given to the user who is unstaking tokens
 
@@ -215,8 +215,8 @@ The Safex input related checks (file command.cpp / function token_stake::validat
 * Is staked token amount equal to the tokens referenced in the input
 
 The Safex transaction related check (file blockchain.cpp / function check_safex_tx_command) for this transaction are:
-* Check if minimum amount of tokens is staked ( 25000 SFT )
-* Check if amount of staked tokens in the output is less or equal to the amount in the input
+* Check if the minimum amount of tokens is staked ( 25000 SFT )
+* Check if the amount of staked tokens in the output is less or equal to the amount in the input
 
 After this transaction:
 * Tokens are staked on the network
@@ -238,14 +238,14 @@ The Safex input related checks (file command.cpp / function token_unstake::valid
 * Is collected network fee matching the network fee that belongs to the user
 * Is stake token output found and if it is the same token amount as it is in the output that the command is referencing
 * Have enough blocks passed from stalking
-The Safex transaction related check (file blockchain.cpp / function check_safex_tx_command) for this transaction are:
-* Check if minimum amount of tokens is staked ( 25000 SFT )
-* Check if amount of staked tokens in the output is less or equal to the amount in the input
+The Safex transaction-related check (file blockchain.cpp / function check_safex_tx_command) for this transaction are:
+* Check if the minimum amount of tokens is staked ( 25000 SFT )
+* Check if the amount of staked tokens in the output is less or equal to the amount in the input
 
 After this transaction:
 * Tokens are unstaked and return to the user
 * User collected dividends
-* LMDB is updated with new staked token sum
+* LMDB is updated with a new staked token sum
 
 <h2 id="sfx_purchase">Safex Purchase </h2>
 
@@ -284,7 +284,7 @@ The Safex transaction related check (file blockchain.cpp / function check_safex_
 After this transaction:
 * Seller receives info about the purchase
 * Buyer receives feedback token that he can later use
-* LMDB is updated with new quantity of the item
+* LMDB is updated with a new quantity of the item
 * LMDB is updated with new amount of network fee collected
 
 <h2 id="sfx_feedback">Safex Feedback </h2>
@@ -295,7 +295,7 @@ Safex feedback fields are:
 * Rating
  - Can be between 0 and 3
 * Comment
- - Data that user wants to share with the community
+ - Data that the user wants to share with the community
 * Offer ID
  - ID of the offer to give feedback
 
@@ -312,4 +312,4 @@ The Safex transaction related check (file blockchain.cpp / function check_safex_
 * Safex feedback fields in the output must match the ones from the input
 
 After this transaction:
-* LMDB is updated with new rating and comment added
+* LMDB is updated with a new rating and comment added
