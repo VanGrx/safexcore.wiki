@@ -20,3 +20,4 @@
 **Manuals**
 
 - [Exchanges](https://github.com/VanGrx/safexcore/wiki/Exchanges)
+- [Release Procedure](https://github.com/VanGrx/safexcore/wiki/Safexcore-Release-Procedure)
