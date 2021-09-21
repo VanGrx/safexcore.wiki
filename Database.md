@@ -1,4 +1,4 @@
-Safex blockchain uses LMDB for storing data. LMDB is abbrevation for Lighting Memory-Mapped Database. Its software library that provides high-performance embedded transactional database in form of key-value store. There are 25 tables used in Safex blockchain. 15 out of that 25 are the same tables used in Monero and a table for token amounts. Other 10 tables are:
+Safex blockchain uses LMDB for storing data. LMDB is an abbreviation for Lighting Memory-Mapped Database. It is a software library that provides a high-performance embedded transactional database in form of a key-value store. There are 25 tables used in the Safex blockchain. 15 out of that 25 are the same tables used in Monero and a table for token amounts. The other 10 tables are:
 
 Table name | Key | Key type | Value | Value type 
  ------|------|------|------|------|
@@ -13,4 +13,8 @@ m_safex_offer | offer id  | crypto::hash | create_offer_result |
 m_safex_feedback | offer id  | crypto::hash | safex_feedback_db_data|
 m_safex_price_peg | price peg id  | crypto::hash | create_price_peg_result |
 
-After every advanced transaction, m_output_advanced and m_output_advanced_type are each filled with one additional row. Additionally, depending on transaction,  a proper table is also updated.
+After every advanced transaction, m_output_advanced and m_output_advanced_type are each filled with one additional row. Additionally, depending on the transaction, a proper table is also updated.
+
+If a new table needs to be added due to a new transaction type created, the maximum number of tables created must be changed in the code:
+
+`if ((result = mdb_env_set_maxdbs(m_env, 25)))`
