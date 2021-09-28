@@ -11,6 +11,10 @@ In addition to regular transactions that are common in almost every blockchain (
 * <a href="#sfx_purchase"> Safex Purchase </a>
 * <a href="#sfx_feedback"> Safex Feedback </a>
 
+Each transaction is checked on the blockchain side like regular transactions. Additionally, each advanced transaction is validated in two more ways:
+* Transaction input(checked in command.cpp) which checks command input from the transaction
+* Transaction output(checked in blockchain.cpp) which checks if all the outputs and inputs are correct and all the logic is satisfied
+
 <h2 id="acc_creation">Account Creation </h2>
 
 Safex Account is needed if the user wants to sell an item or create a blockchain-wide price oracle. 
@@ -33,6 +37,7 @@ When the user creates a Safex account creation tx, he needs to lock SFT (1000 SF
 
 The Safex related checks  (file command.cpp / function create_account::validate)for this transaction are:
 * Token amount in the command input cannot be 0
+  - As command input is spending some SFT, so the input cannot be 0
 * Username can have only lowercase letters, digits, dash(-), and underscore(_)
 * Username must be unique (does not exist in the DB)
 * Public key must be valid
@@ -40,7 +45,8 @@ The Safex related checks  (file command.cpp / function create_account::validate)
 * Account data can be up to 2048 characters long
 The Safex transaction related check (file blockchain.cpp / function check_safex_tx_command) for this transaction are:
 * Safex account fields in the output must match the ones from the input
-* Check if token output with exact token amount is in the outputs (with this, we can mark it as the locked amount and can deny it if a user tries to use it)
+* Check if token output with exact token amount is in the outputs 
+  - With this check, we can mark it as the locked amount and can deny it if a user tries to use it before the locking period
 
 After this transaction: 
 * Safex account token fee is locked
@@ -62,6 +68,7 @@ Safex account edit command contains 2 fields:
 The Safex related checks  (file command.cpp / function edit_account::validate)for this transaction are:
 * Username must be inside the DB
 * Referenced output must be create_account output with the same username as in command
+  - This check is needed to confirm that the transaction is signed with the same keys like the previous one
 * Account data can be up to 2048 characters long
 
 The Safex transaction-related check (file blockchain.cpp / function check_safex_tx_command) for this transaction are:
@@ -105,17 +112,19 @@ Safex Offer is an item that the user wants to list on the blockchain. Safex Offe
 
 The Safex related checks  (file command.cpp / function create_offer::validate)for this transaction are:
 * Username must be in the DB
+* Check if username is the same as the one from the referenced output
+  - This check is needed to confirm that the transaction is signed with the same keys like the previous one
 * Offer Id must be unique (does not exist in the DB)
-* Offer must be active
-* Offer quantity must be greater than 0
 * Offer price cannot be less than 0.0001 SFX
+  - We want to deny too small prices on the chain
 * Offer price cannot be greater than 1 billion (total Safex supply)
-* If price peg is not used, min SFX price and price fields must match
+* If price peg is not used, min SFX price cannot be bigger than the price
+  - Min sfx price represents the price limit if the price is using a price peg. If there is no price peg used, min sfx price will be used as a regular price and thus cannot be smaller
 * Offer title can be up to 80 characters long
 * Offer description can be up to 2048 characters long
 * If price peg is attached, it must exist in the DB
 
-The Safex transaction related check (file blockchain.cpp / function check_safex_tx_command) for this transaction are:
+The Safex transaction-related check (file blockchain.cpp / function check_safex_tx_command) for this transaction are:
 * Safex offer fields in the output must match the ones from the input
 
 After this transaction: 
@@ -133,10 +142,12 @@ After some time, if the user wants to change his Safex Offer data(for example, i
 The Safex related checks  (file command.cpp / function create_account::validate)for this transaction are:
 * Username must be in the DB
 * Offer Id must be in the DB
+* Check if offer Id is the same as the one from the referenced output
+  - This check is needed to confirm that the transaction is signed with the same keys like the previous one
 * Offer price cannot be less than 0.0001 SFX
 * Offer price cannot be greater than 1 billion (total Safex supply)
 * If price peg is not used, min SFX price and price fields must match
-* Of fer title can be up to 80 characters long
+* Offer title can be up to 80 characters long
 * Offer description can be up to 2048 characters long
 * If price peg is attached, it must exist in the DB
 
@@ -168,6 +179,8 @@ Safex price peg is an entity that provides a rate for the seller who wants to ca
 
 The Safex related checks  (file command.cpp / function create_price_peg::validate)for this transaction are:
 * Username must be in the DB
+* Check if username is the same as the one from the referenced output
+  - This check is needed to confirm that the transaction is signed with the same keys like the previous one
 * Price peg Id must be unique (does not exist in the DB)
 * Price peg title can be up to 60 characters long
 * Price peg currency can be up to 8 characters long
@@ -189,8 +202,10 @@ As Safex price peg show rate between a currency and SFX, it is not constant, so 
 | txin_to_script update_price_peg |Reference to Safex Price peg and new Safex price peg rate | txout_to_script out_safex_price_peg_update | Safex price peg update output |
 | txin_to_key | SFX for transfer fee | txout_to_key | Change for SFX |
 
-The Safex related checks  (file cocd ..mmand.cpp / function create_account::validate)for this transaction are:
+The Safex related checks  (file command.cpp / function create_account::validate)for this transaction are:
 * Price peg must be in the DB
+* Check if price peg ID is the same as the one from the referenced output
+  - This check is needed to confirm that the transaction is signed with the same keys like the previous one
 * Price peg rate cannot be 0
 
 The Safex transaction related check (file blockchain.cpp / function check_safex_tx_command) for this transaction are:
@@ -212,6 +227,7 @@ As we said earlier, Safex is using proof-of-work mining for generating new SFX w
 
 The Safex input related checks (file command.cpp / function token_stake::validate) for this transaction are:
 * Is staked token amount whole
+  - SFT cannot be divided to decimals
 * Is staked token amount equal to the tokens referenced in the input
 
 The Safex transaction related check (file blockchain.cpp / function check_safex_tx_command) for this transaction are:
@@ -237,10 +253,7 @@ Minimum intervals for tokens to be staked on Mainnet is 8 (8.000 blocks)
 The Safex input related checks (file command.cpp / function token_unstake::validate) for this transaction are:
 * Is collected network fee matching the network fee that belongs to the user
 * Is stake token output found and if it is the same token amount as it is in the output that the command is referencing
-* Have enough blocks passed from stalking
-The Safex transaction-related check (file blockchain.cpp / function check_safex_tx_command) for this transaction are:
-* Check if the minimum amount of tokens is staked ( 25000 SFT )
-* Check if the amount of staked tokens in the output is less or equal to the amount in the input
+* Have enough blocks passed from staking
 
 After this transaction:
 * Tokens are unstaked and return to the user
@@ -260,6 +273,8 @@ Safex purchase contains:
  - Total price to pay
 * Shipping
  - True if shipping is required
+* Offer hash
+ - As a part of a safeguard for the buyer, when a user selects the item he wants to purchase, a hash of the offer data is created and added to the transaction. If the offer data is changed before the purchase is processed, the transaction will be rejected.
 
 |\2={background-color:green}. Tx inputs |\2={background-color:blue}. Tx outputs |
 | txin_to_script simple_purchase |SFX for purchase and purchase info | txout_to_script out_safex_purchase | Purchase output sent to seller |
@@ -273,6 +288,7 @@ The Safex related checks  (file command.cpp / function simple_purchase::validate
 * Quantity for purchase cannot be less than quantity that is left
 * Quantity cannot be 0
 * Total price cannot be less than quantity * item price
+* Dynamically calculated offer hash is matching
 
 The Safex transaction related check (file blockchain.cpp / function check_safex_tx_command) for this transaction are:
 * Safex purchase fields in the output must match the ones from the input
